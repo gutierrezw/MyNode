@@ -168,15 +168,14 @@ function createMcpServer() {
                 let sql = "SELECT * FROM booktrading WHERE 1=1";
                 const params = [];
                 if (account) {
-                    sql += " AND account = ?";
+                    sql += " AND cuenta = ?";
                     params.push(account);
                 }
                 if (symbol) {
-                    sql += " AND symbol = ?";
+                    sql += " AND simbolo = ?";
                     params.push(symbol.toUpperCase());
                 }
-                sql += " ORDER BY fechahora DESC LIMIT ?";
-                params.push(limit);
+                sql += ` ORDER BY fechahora DESC LIMIT ${parseInt(limit, 10)}`;
                 const [rows] = await pool.execute(sql, params);
                 audit("get_booktrading", { account, symbol, limit }, `${rows.length} rows`);
                 return okContent({ count: rows.length, data: rows });
