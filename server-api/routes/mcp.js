@@ -7,6 +7,7 @@ const path = require("path");
 const pool = require("../db");
 const tvRoutes = require("./tv");
 const { getSchemaHealth, getSlowQueries } = require("../lib/schemaHealth");
+const { getProcesos } = require("../lib/procesos");
 
 const router = express.Router();
 
@@ -288,6 +289,26 @@ function createMcpServer() {
                 return okContent({ count: rows.length, data: rows });
             } catch (e) {
                 audit("get_slow_queries", { table, minSeconds, limit }, null, e);
+                return errContent(`Error: ${e.message}`);
+            }
+        }
+    );
+
+    // ── get_procesos ───────────────────────────────────────────────────────────
+    server.tool(
+        "get_procesos",
+        "Estado de los procesos programados de esta PC: reporte semanal de MySQL (hallazgos abiertos de " +
+            "reportes_historial y fecha de la última corrida) y backup diario (dumps en Drive y estado del log). " +
+            "Cada bloque trae sus alertas. Solo lectura.",
+        {},
+        async () => {
+            try {
+                const procesos = await getProcesos(pool);
+                const alertas = procesos.reporte_mysql.alertas.length + procesos.backup.alertas.length;
+                audit("get_procesos", {}, `${alertas} alertas`);
+                return okContent(procesos);
+            } catch (e) {
+                audit("get_procesos", {}, null, e);
                 return errContent(`Error: ${e.message}`);
             }
         }
