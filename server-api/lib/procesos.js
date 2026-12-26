@@ -7,7 +7,7 @@ const ReportManager = require("./ReportManager");
 
 const BACKUP_DUMPS = "G:/Mi unidad/Backup/dumps";
 const BACKUP_LOG = "C:/Users/InversionesWildaga/Documents/backup_diario.log";
-const BACKUP_DUMPS_MAX = 5; // backup_diario.bat deja los 5 últimos: más es que la rotación no borra
+const BACKUP_DUMPS_MAX = 5; // monitor-drive (Apps Script) deja los 5 últimos: más es que la rotación no borra
 const HORAS_MAX_BACKUP = 26; // corre todos los días a las 07:00
 const DIAS_MAX_REPORTE = 8; // corre los lunes a las 08:00
 
